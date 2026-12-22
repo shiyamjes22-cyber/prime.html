@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuickFix Mobiles</title>
+<style>
+/* EDIT ZONE 1: COLOURS AND FONTS */
+:root {
+  --main-color: #C2410C;
+  --background-color: #F1F5F9;
+  --accent-color: #C2410C;
+  --text-color: #A52A2A;
+  --heading-font: "Trebuchet MS", sans-serif;
+  --body-font: Verdana, sans-serif;
+  --corner: 12px;
+
+  /* EDIT ZONE 2: ANIMATION */
+  --fade-time: 0.8s;
+  --fade-distance: 40px;
+  --hover-time: 0.3s;
+  --hover-lift: -8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--background-color);color:var(--text-color);font-family:var(--body-font);line-height:1.6}
+h1,h2,h3{font-family:var(--heading-font);color:var(--main-color)}
+section{padding:40px 20px;max-width:900px;margin:auto;opacity:0;transform:translateY(var(--fade-distance));transition:var(--fade-time)}
+section.show{opacity:1;transform:none}
+header{background:var(--main-color);padding:15px;display:flex;justify-content:space-between;flex-wrap:wrap;position:sticky;top:0}
+header h2,nav a{color:#fff}nav a{margin-left:12px;text-decoration:none}
+#status{background:#fff;color:var(--main-color);padding:4px 10px;border-radius:20px;font-weight:bold}
+.btn{background:var(--accent-color);color:#fff;padding:11px 20px;border-radius:var(--corner);display:inline-block;text-decoration:none}
+.box{background:#fff;padding:20px;border-radius:var(--corner)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:15px}
+.card{background:#fff;padding:18px;border-radius:var(--corner);text-align:center;transition:var(--hover-time)}
+.card:hover{transform:translateY(var(--hover-lift))}
+.price{color:var(--accent-color);font-weight:bold}
+.faq-q{width:100%;text-align:left;padding:13px;border:none;background:#fff;border-radius:var(--corner);cursor:pointer;margin-top:8px}
+.faq-a{display:none;padding:10px;background:#fff}
+footer{background:var(--main-color);color:#fff;text-align:center;padding:18px}
+</style></head><body>
+
+<!-- HEADER SECTION -->
+<header><h2>📱 QuickFix</h2><nav><a href="#about">About</a><a href="#services">Services</a><a href="#hours">Hours</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav><span id="status"></span></header>
+
+<!-- HERO SECTION -->
+<section class="show" style="text-align:center"><h1>Your phone, fixed the same day</h1><p>Fast repair for students and families.</p><br><a href="#services" class="btn">See Our Services</a></section>
+
+<!-- ABOUT SECTION -->
+<section id="about" class="box"><h2>About</h2><p>We fix common phone problems quickly. Add details here.</p></section>
+
+<!-- SERVICES SECTION -->
+<section id="services"><h2>Services</h2><div class="cards">
+<div class="card">📱<h3>Screen Replacement</h3><p class="price">Rs. 1500</p></div>
+<div class="card">🔋<h3>Battery Change</h3><p class="price">Rs. 800</p></div>
+<div class="card">🔌<h3>Charging Port Repair</h3><p class="price">Rs. 500</p></div>
+<div class="card">⚙️<h3>Software Update</h3><p class="price">Rs. 300</p></div>
+</div></section>
+
+<!-- OPENING HOURS SECTION -->
+<section id="hours" class="box"><h2>🕒 Opening Hours</h2><p>Open every day: 10 AM to 8 PM</p><p id="open-text"></p></section>
+
+<!-- FAQ SECTION -->
+<section id="faq"><h2>FAQs</h2>
+<button class="faq-q">How long does repair take? ▼</button><div class="faq-a">Same day. Add details here.</div>
+<button class="faq-q">Need booking? ▼</button><div class="faq-a">No, just walk in. Add details here.</div>
+<button class="faq-q">What to bring? ▼</button><div class="faq-a">Just your phone. Add details here.</div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="box"><h2>📍 Contact</h2><p>Address: Add details here<br>Phone: Add details here</p></section>
+
+<!-- FOOTER SECTION -->
+<footer>© QuickFix Mobiles</footer>
+
+<script>
+// EDIT ZONE 3: SETTINGS
+const FADE_START = 0.2;
+const OPEN_HOUR = 10;
+const CLOSE_HOUR = 20;
+
+let h=new Date().getHours(), open=h>=OPEN_HOUR && h<CLOSE_HOUR;
+document.getElementById("status").textContent=open?"🟢 Open now":"🔴 Closed";
+document.getElementById("open-text").textContent=open?"We are open now!":"We are closed now. Visit 10 AM - 8 PM.";
+document.querySelectorAll(".faq-q").forEach(b=>b.onclick=()=>{let a=b.nextElementSibling;a.style.display=a.style.display=="block"?"none":"block"});
+let o=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add("show")),{threshold:FADE_START});
+document.querySelectorAll("section").forEach(s=>o.observe(s));
+</script></body></html>
